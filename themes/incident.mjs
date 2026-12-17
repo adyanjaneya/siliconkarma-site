@@ -58,7 +58,7 @@ ${refs(s)}
   }
 
   function layout({ title, desc, canonical, body }) {
-    const fullTitle = title ? `${title} — Silicon Karma` : 'Silicon Karma — AI security incident reports, explained';
+    const fullTitle = title ? `${title} | Silicon Karma` : 'Silicon Karma | AI security stories, explained';
     return `<!doctype html>
 <html lang="en">
 <head>
