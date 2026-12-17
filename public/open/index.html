@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Opening Silicon Karma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0E0F11;--bone:#E9E4D8;--dim:#B9B2A3;--manila:#D9C7A0;--ink:#1A1714;--red:#B3201C;--red2:#FF7A73;--cyan:#00E5FF;--amber:#F28A2E;--display:Anton,Impact,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--bone);font-family:var(--mono)}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+/* preview chooser (removed in the final page) */
+.chooser{position:fixed;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:50;font-size:14px}
+.chooser button{background:transparent;color:var(--dim);border:1px solid #3A3833;padding:8px 16px;font:inherit;cursor:pointer;letter-spacing:.08em}
+.chooser button.on{background:var(--bone);color:var(--night);border-color:var(--bone)}
+.scene{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column}
+.scene.on{display:flex}
+.kicker{font-size:clamp(14px,1.3vw,20px);letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
+.title{font-family:var(--display);font-size:clamp(64px,9vw,150px);letter-spacing:.03em;line-height:1;margin:.2em 0 .1em;text-transform:uppercase}
+.hint{font-size:clamp(14px,1.2vw,19px);color:var(--dim);letter-spacing:.2em;margin-top:2.2em;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+.logo{width:clamp(90px,9vw,150px);border-radius:50%;box-shadow:0 0 60px rgba(0,229,255,.25)}
+
+/* ---------- 1. ribbon ---------- */
+#ribbon .stage{position:relative;width:100%;display:flex;flex-direction:column;align-items:center}
+.ribbon{position:absolute;top:66%;left:0;right:0;height:clamp(54px,6vw,90px);transform:translateY(-50%);cursor:crosshair;display:flex}
+.ribbon .half{flex:1;background:linear-gradient(180deg,#d33a33 0%,var(--red) 45%,#7d1512 100%);box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform 1.6s cubic-bezier(.5,0,.75,0),opacity 1.6s}
+.ribbon .half.l{transform-origin:0 50%}
+.ribbon .half.r{transform-origin:100% 50%}
+.ribbon .bow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(120px,12vw,190px);height:clamp(120px,12vw,190px);transition:opacity .4s}
+.ribbon.cut .half.l{transform:rotate(68deg) translateY(30px);opacity:0}
+.ribbon.cut .half.r{transform:rotate(-68deg) translateY(30px);opacity:0}
+.ribbon.cut .bow{opacity:0}
+#ribbon .words{position:fixed;top:9vh;left:0;right:0;z-index:2;text-align:center}
+#ribbon .below{position:fixed;top:calc(66% + 100px);text-align:center;width:100%}
+.scissors{position:fixed;pointer-events:none;font-size:56px;z-index:40;display:none;transform:translate(-50%,-50%) rotate(-90deg)}
+
+/* ---------- 2. lamp ---------- */
+#lamp{cursor:pointer}
+.lampwrap{position:relative;height:min(62vh,560px);aspect-ratio:300/520}
+.fl{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .9s cubic-bezier(.2,1.4,.4,1)}
+.fl.on{transform:scale(1);animation:flicker 1.6s ease-in-out .9s infinite}
+.halo{opacity:0;transition:opacity 1.2s}
+.halo.on{opacity:1}
+.glow{position:fixed;left:50%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,190,90,.38) 0%,rgba(242,138,46,.12) 35%,rgba(14,15,17,0) 70%);transition:width 3.2s ease-out,height 3.2s ease-out;pointer-events:none}
+#lamp.lit .glow{width:260vmax;height:260vmax}
+@keyframes flicker{0%,100%{transform:scale(1) skewX(0)}30%{transform:scale(1.05,.96) skewX(2deg)}60%{transform:scale(.97,1.04) skewX(-2deg)}}
+#lamp .words{text-align:center;transition:opacity .8s}
+#lamp .title{font-size:clamp(48px,6vw,100px);margin:.1em 0 .2em}
+#lamp.lit .hint{opacity:0;animation:none}
+
+/* ---------- 3. launch key ---------- */
+.console{width:min(1000px,86vw);border:1px solid #3A3833;background:rgba(10,11,13,.85);padding:clamp(24px,3vw,46px);font-size:clamp(15px,1.35vw,21px);line-height:2}
+.console .row{display:flex;justify-content:space-between;color:var(--dim);border-bottom:1px dashed #26252280}
+.console .row b{font-weight:600;color:#55524b;transition:color .3s}
+.console .row.ok b{color:var(--cyan)}
+.key{margin-top:clamp(26px,3vw,44px);display:block;width:100%;background:var(--bone);color:var(--night);border:0;font-family:var(--display);font-size:clamp(34px,4vw,64px);letter-spacing:.08em;padding:.35em 0;cursor:pointer;box-shadow:0 8px 0 #8d887d;transition:transform .08s,box-shadow .08s,background .3s}
+.key:active,.key.down{transform:translateY(6px);box-shadow:0 2px 0 #8d887d}
+.key.done{background:var(--cyan)}
+.lights{display:flex;gap:10px;margin-top:22px}
+.lights i{flex:1;height:8px;background:#26252a;transition:background .2s,box-shadow .2s}
+.lights i.on{background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+
+/* ---------- shared finale ---------- */
+.finale{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--night);opacity:0;pointer-events:none;transition:opacity 1s}
+.finale.show{opacity:1;pointer-events:auto}
+.stamp{border:6px solid var(--red2);color:var(--red2);font-family:var(--display);font-size:clamp(44px,6vw,96px);letter-spacing:.1em;padding:.08em .5em;transform:rotate(-6deg) scale(2.4);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.finale.show .stamp{transform:rotate(-6deg) scale(1);opacity:1;transition-delay:.6s}
+.finale .date{margin-top:34px;letter-spacing:.3em;color:var(--dim);font-size:clamp(14px,1.3vw,20px);opacity:0;transition:opacity 1s 1.5s}
+.finale.show .date{opacity:1}
+.site{position:fixed;inset:0;z-index:35;border:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 1.4s;background:var(--night)}
+.site.show{opacity:1;pointer-events:auto}
+.begin{position:fixed;inset:0;z-index:45;background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity 1.2s}
+.begin.gone{opacity:0;pointer-events:none}
+.begin .title{font-size:clamp(40px,5vw,84px)}
+.mute{position:fixed;left:18px;bottom:18px;z-index:60;background:transparent;border:1px solid #3A3833;color:var(--dim);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer}
+.replay{position:fixed;right:18px;bottom:18px;z-index:60;background:transparent;border:1px solid #3A3833;color:var(--dim);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+
+
+<!-- 1. RIBBON -->
+<section class="scene" id="ribbon">
+  <div class="stage">
+    <div class="words">
+      <img class="logo" src="logo.png" alt="">
+      <div class="kicker" style="margin-top:28px">Grand opening</div>
+      <div class="title">Silicon Karma</div>
+      <div class="kicker">siliconkarma.com</div>
+    </div>
+  </div>
+  <div class="ribbon" id="rib">
+    <div class="half l"></div><div class="half r"></div>
+    <svg class="bow" viewBox="0 0 200 200"><g fill="#c22c25" stroke="#7d1512" stroke-width="3">
+      <path d="M100 100 C 60 40, 10 50, 22 100 C 10 150, 60 160, 100 100Z"/>
+      <path d="M100 100 C 140 40, 190 50, 178 100 C 190 150, 140 160, 100 100Z"/>
+      <path d="M92 108 L 70 190 L 88 178 L 98 196 L 104 110Z"/><path d="M108 108 L 130 190 L 112 178 L 102 196 L 96 110Z"/>
+      <circle cx="100" cy="100" r="18" fill="#d33a33"/></g></svg>
+  </div>
+  <div class="below"><div class="hint">CLICK THE RIBBON TO CUT IT</div></div>
+</section>
+<div class="scissors" id="sc">✂</div>
+
+<!-- 2. LAMP -->
+<section class="scene on" id="lamp">
+  <div class="glow"></div>
+  <div class="words" style="margin-bottom:10px">
+    <div class="kicker">Grand opening</div>
+    <div class="title">Silicon Karma</div>
+  </div>
+  <div class="lampwrap">
+    <svg viewBox="0 0 300 520" width="100%" height="100%">
+      <defs>
+        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E4718"/><stop offset=".3" stop-color="#E7B35A"/><stop offset=".55" stop-color="#C38B36"/><stop offset="1" stop-color="#5E3C14"/></linearGradient>
+        <radialGradient id="fl" cx=".5" cy=".78" r=".75"><stop offset="0" stop-color="#FFF9E0"/><stop offset=".35" stop-color="#FFD166"/><stop offset=".75" stop-color="#F28A2E"/><stop offset="1" stop-color="#F28A2E" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hal"><stop offset="0" stop-color="rgba(255,200,110,.55)"/><stop offset="1" stop-color="rgba(255,200,110,0)"/></radialGradient>
+      </defs>
+      <!-- base -->
+      <ellipse cx="150" cy="503" rx="100" ry="13" fill="#3a2610"/>
+      <path d="M52 500 C 62 452, 238 452, 248 500 Z" fill="url(#brass)"/>
+      <ellipse cx="150" cy="458" rx="56" ry="9" fill="url(#brass)"/>
+      <!-- stem with rings -->
+      <rect x="141" y="200" width="18" height="260" fill="url(#brass)"/>
+      <ellipse cx="150" cy="430" rx="30" ry="10" fill="url(#brass)"/>
+      <ellipse cx="150" cy="372" rx="22" ry="9" fill="url(#brass)"/>
+      <ellipse cx="150" cy="318" rx="28" ry="12" fill="url(#brass)"/>
+      <ellipse cx="150" cy="262" rx="20" ry="8" fill="url(#brass)"/>
+      <ellipse cx="150" cy="214" rx="32" ry="9" fill="url(#brass)"/>
+      <!-- bowl (thattu) -->
+      <path d="M40 175 C 56 232, 244 232, 260 175 Z" fill="url(#brass)"/>
+      <ellipse cx="150" cy="175" rx="110" ry="30" fill="#8E5E22"/>
+      <ellipse cx="150" cy="174" rx="98" ry="24" fill="#4a3010"/>
+      <!-- wicks at the back, behind the spire -->
+      <ellipse cx="169" cy="151" rx="5" ry="2.5" fill="#2a1a0a"/><ellipse cx="97" cy="155" rx="5" ry="2.5" fill="#2a1a0a"/><ellipse cx="230" cy="161" rx="5" ry="2.5" fill="#2a1a0a"/><ellipse cx="56" cy="170" rx="5" ry="2.5" fill="#2a1a0a"/>
+      <g class="fl" data-i="4"><ellipse class="halo" cx="169" cy="133.4" rx="27.200000000000003" ry="32" fill="url(#hal)"/><path d="M169 107.8 C 157 131.8, 160.2 146.2, 169 151 C 177.8 146.2, 181 131.8, 169 107.8Z" fill="url(#fl)"/></g>
+      <g class="fl" data-i="3"><ellipse class="halo" cx="97" cy="137.4" rx="27.200000000000003" ry="32" fill="url(#hal)"/><path d="M97 111.8 C 85 135.8, 88.2 150.2, 97 155 C 105.8 150.2, 109 135.8, 97 111.8Z" fill="url(#fl)"/></g>
+      <g class="fl" data-i="5"><ellipse class="halo" cx="230" cy="143.4" rx="27.200000000000003" ry="32" fill="url(#hal)"/><path d="M230 117.8 C 218 141.8, 221.2 156.2, 230 161 C 238.8 156.2, 242 141.8, 230 117.8Z" fill="url(#fl)"/></g>
+      <g class="fl" data-i="2"><ellipse class="halo" cx="56" cy="152.4" rx="27.200000000000003" ry="32" fill="url(#hal)"/><path d="M56 126.8 C 44 150.8, 47.2 165.2, 56 170 C 64.8 165.2, 68 150.8, 56 126.8Z" fill="url(#fl)"/></g>
+      <!-- finial -->
+      <rect x="146" y="95" width="8" height="80" fill="url(#brass)"/>
+      <ellipse cx="150" cy="140" rx="14" ry="6" fill="url(#brass)"/>
+      <ellipse cx="150" cy="104" rx="11" ry="5" fill="url(#brass)"/>
+      <path d="M150 48 C 138 74, 139 92, 150 100 C 161 92, 162 74, 150 48Z" fill="url(#brass)"/>
+      <!-- wicks at the front -->
+      <ellipse cx="244" cy="178" rx="5" ry="2.5" fill="#2a1a0a"/><ellipse cx="70" cy="187" rx="5" ry="2.5" fill="#2a1a0a"/><ellipse cx="203" cy="193" rx="5" ry="2.5" fill="#2a1a0a"/><ellipse cx="131" cy="197" rx="5" ry="2.5" fill="#2a1a0a"/>
+      <g class="fl" data-i="6"><ellipse class="halo" cx="244" cy="156" rx="34" ry="40" fill="url(#hal)"/><path d="M244 124 C 229 154, 233 172, 244 178 C 255 172, 259 154, 244 124Z" fill="url(#fl)"/></g>
+      <g class="fl" data-i="1"><ellipse class="halo" cx="70" cy="165" rx="34" ry="40" fill="url(#hal)"/><path d="M70 133 C 55 163, 59 181, 70 187 C 81 181, 85 163, 70 133Z" fill="url(#fl)"/></g>
+      <g class="fl" data-i="7"><ellipse class="halo" cx="203" cy="171" rx="34" ry="40" fill="url(#hal)"/><path d="M203 139 C 188 169, 192 187, 203 193 C 214 187, 218 169, 203 139Z" fill="url(#fl)"/></g>
+      <g class="fl" data-i="0"><ellipse class="halo" cx="131" cy="175" rx="34" ry="40" fill="url(#hal)"/><path d="M131 143 C 116 173, 120 191, 131 197 C 142 191, 146 173, 131 143Z" fill="url(#fl)"/></g>
+    </svg>
+  </div>
+  <div class="hint" id="lhint">CLICK TO LIGHT THE FIRST WICK · 0 / 8</div>
+</section>
+
+<!-- 3. LAUNCH KEY -->
+<section class="scene" id="key">
+  <div class="kicker" style="margin-bottom:18px">Grand opening · Silicon Karma</div>
+  <div class="console">
+    <div class="row"><span>DOMAIN · siliconkarma.com</span><b>STANDBY</b></div>
+    <div class="row"><span>INCIDENT REPORTS FILED</span><b>STANDBY</b></div>
+    <div class="row"><span>EXPLAINERS</span><b>STANDBY</b></div>
+    <div class="row"><span>STANDING ORDERS</span><b>STANDBY</b></div>
+    <div class="row"><span>HUMANS IN CONTROL</span><b>STANDBY</b></div>
+    <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="key" id="kbtn">PRESS TO OPEN</button>
+  </div>
+  <div class="hint">CLICK THE KEY, OR PRESS ENTER</div>
+</section>
+
+<!-- finale -->
+<div class="finale" id="fin">
+  <img class="logo" src="logo.png" alt="" style="margin-bottom:34px">
+  <div class="stamp">NOW OPEN</div>
+  <div class="date" id="date"></div>
+</div>
+<div class="begin" id="begin">
+  <img class="logo" src="logo.png" alt="" style="margin-bottom:30px">
+  <div class="kicker">A small ceremony</div>
+  <div class="title">Ready when you are</div>
+  <div class="hint">CLICK, OR PRESS ENTER, TO BEGIN</div>
+</div>
+<button class="mute" id="mute">♪ MUSIC ON</button>
+
+<script>
+const SITE = "http://siliconkarma.com/";
+const snd = (f, v = 0.6) => { const a = new Audio("sfx/" + f); a.volume = v; a.play().catch(() => {}); };
+const $ = (s) => document.querySelector(s);
+let busy = false;
+const track = (f, loop) => { const a = new Audio("music/" + f); a.loop = loop; a.volume = 0; return a; };
+const bedCalm = track("temple-bed.mp3", true), bedTemple = track("temple-bed.mp3", true);
+let bed = bedCalm;
+const pickBed = () => { bed = current === "lamp" ? bedTemple : bedCalm; };
+const _unused = 0, sting = track("temple-bell.mp3", false), theme = track("temple-bell.mp3", false);
+let muted = false, started = false;
+function fade(a, to, ms) {
+  clearInterval(a._f); const from = a.volume, t0 = performance.now();
+  if (to > 0 && a.paused) a.play().catch(() => {});
+  a._f = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); a.volume = muted ? 0 : from + (to - from) * k; if (k >= 1) { clearInterval(a._f); if (to === 0) a.pause(); } }, 40);
+}
+function begin() {
+  if (started) return; started = true;
+  document.getElementById("begin").classList.add("gone");
+  pickBed(); bed.currentTime = 0; fade(bed, 0.45, 2500);
+}
+document.getElementById("begin").addEventListener("click", begin);
+document.getElementById("mute").addEventListener("click", () => {
+  muted = !muted; document.getElementById("mute").textContent = muted ? "♪ MUSIC OFF" : "♪ MUSIC ON";
+  [bedCalm, bedTemple, sting, theme].forEach((a) => { if (muted) a.volume = 0; else if (!a.paused) a.volume = a === bed ? 0.45 : 0.6; });
+});
+
+document.getElementById("date").textContent =
+  new Date().toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}).toUpperCase();
+
+function finale(delay) {
+  if (current === "lamp") {
+    fade(bed, 0.6, 1500);
+    setTimeout(() => { $("#fin").classList.add("show"); bell(0.5); }, delay);
+    setTimeout(() => bell(0.35), delay + 900);
+    setTimeout(() => fade(bed, 0, 12000), delay + 8000);
+  } else {
+    fade(bed, 0.15, 800);
+    setTimeout(() => { $("#fin").classList.add("show"); snd("hf-chime.mp3", 0.4); fade(bed, 0, 1200); sting.currentTime = 0; sting.volume = muted ? 0 : 0.7; sting.play().catch(() => {}); }, delay);
+    setTimeout(() => { theme.currentTime = 0; fade(theme, 0.6, 2000); }, delay + 2600);
+  }
+  setTimeout(() => { document.body.style.transition = "opacity 1.2s"; document.body.style.opacity = 0; }, delay + 5200);
+  setTimeout(() => { location.href = "../"; }, delay + 6500);
+}
+
+/* 1. ribbon: scissors follow the pointer over the ribbon */
+const rib = $("#rib"), sc = $("#sc");
+rib.addEventListener("pointermove", (e) => { if (busy) return; sc.style.display = "block"; sc.style.left = e.clientX + "px"; sc.style.top = e.clientY + "px"; });
+rib.addEventListener("pointerleave", () => sc.style.display = "none");
+function cutRibbon() {
+  if (busy) return; busy = true; sc.style.display = "none";
+  snd("cyber-click.mp3", 0.5); setTimeout(() => snd("paper-rustle.mp3", 0.6), 120);
+  rib.classList.add("cut"); finale(1500);
+}
+rib.addEventListener("click", cutRibbon);
+
+/* 2. lamp */
+let wicks = 0;
+const bell = (v = 0.5) => { const a = new Audio("music/temple-bell.mp3"); a.volume = muted ? 0 : v; a.play().catch(() => {}); };
+function lightLamp() {
+  if (busy) return;
+  const order = [0, 1, 2, 3, 4, 5, 6, 7]; // around the lamp, starting at the front
+  const g = document.querySelector('.fl[data-i="' + order[wicks] + '"]');
+  g.classList.add("on"); g.querySelector(".halo").classList.add("on");
+  bell(0.45); wicks++;
+  $("#lhint").textContent = wicks < 8 ? "LIGHT THE NEXT WICK · " + wicks + " / 8" : "";
+  if (wicks === 8) {
+    busy = true;
+    setTimeout(() => { $("#lamp").classList.add("lit"); bell(0.55); }, 700);
+    setTimeout(() => bell(0.4), 1500);
+    finale(3600);
+  }
+}
+$("#lamp").addEventListener("click", lightLamp);
+
+/* 3. launch key */
+function pressKey() {
+  if (busy) return; busy = true;
+  const k = $("#kbtn"); k.classList.add("down"); snd("cyber-click.mp3", 0.6);
+  setTimeout(() => k.classList.remove("down"), 160);
+  const rows = [...document.querySelectorAll(".console .row")], lights = [...document.querySelectorAll(".lights i")];
+  const words = ["ONLINE", "16 FILED", "READY", "READY", "ALWAYS"];
+  rows.forEach((r, i) => setTimeout(() => { r.classList.add("ok"); r.querySelector("b").textContent = words[i]; snd("ping1_lv.mp3", 0.7); }, 450 + i * 420));
+  lights.forEach((l, i) => setTimeout(() => l.classList.add("on"), 450 + i * 210));
+  setTimeout(() => { k.classList.add("done"); k.textContent = "SYSTEM OPEN"; }, 2700);
+  finale(3500);
+}
+$("#kbtn").addEventListener("click", pressKey);
+
+/* keyboard / TV remote: Enter or Space triggers the current ceremony */
+let current = "lamp";
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault();
+  if (!started) return begin();
+  ({ribbon: cutRibbon, lamp: lightLamp, key: pressKey})[current]();
+});
+
+/* preview chooser + replay */
+function reset(s) {
+  busy = false; current = s;
+  document.querySelectorAll(".scene").forEach((el) => el.classList.toggle("on", el.id === s));
+  document.querySelectorAll("#chooser button").forEach((b) => b.classList.toggle("on", b.dataset.s === s));
+  rib.classList.remove("cut"); $("#lamp").classList.remove("lit");
+  wicks = 0; document.querySelectorAll(".fl, .halo").forEach((el) => el.classList.remove("on"));
+  $("#lhint").textContent = "CLICK TO LIGHT THE FIRST WICK · 0 / 8";
+  document.querySelectorAll(".console .row").forEach((r) => { r.classList.remove("ok"); r.querySelector("b").textContent = "STANDBY"; });
+  document.querySelectorAll(".lights i").forEach((l) => l.classList.remove("on"));
+  const k = $("#kbtn"); k.classList.remove("done"); k.textContent = "PRESS TO OPEN";
+  $("#fin").classList.remove("show"); 
+  
+  [sting, theme, bedCalm, bedTemple].forEach((a) => fade(a, 0, 600));
+  if (started) { pickBed(); bed.currentTime = 0; fade(bed, 0.45, 1500); }
+}
+document.querySelectorAll("#chooser button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); reset(b.dataset.s); }));
+
+</script>
+</body>
+</html>
