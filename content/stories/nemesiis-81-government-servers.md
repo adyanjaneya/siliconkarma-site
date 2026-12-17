@@ -1,6 +1,6 @@
 ---
 title: An AI agent backdoored 81 US government servers in under 13 hours
-date: 2026-12-14T15:00:00Z
+date: 2026-12-16T15:00:00Z
 tag: NEMESIIS
 subject: Unpatched web servers
 summary: Barely a day after Microsoft patched a flaw called NemesIIS, an AI agent used it to plant backdoors on 81 US government servers. Here's how one web request was enough, and why deleting the backdoor isn't the end of it.
