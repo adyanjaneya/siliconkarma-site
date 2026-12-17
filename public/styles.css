@@ -156,3 +156,23 @@ a.tape:hover .tape-play{color:#9FD3F2}
 .nav nav a.yt:hover{background:#1F5F8B}
 :focus-visible{outline-color:#1F5F8B}
 .kicker{color:#1F5F8B}
+
+/* Black desk (2026-12-17): the paper folders sit on black; calm blue accents stay */
+body{background:#0E0F11;color:#E9E4D8;background-image:radial-gradient(rgba(233,228,216,.07) 1px,transparent 1px);background-size:20px 20px}
+:focus-visible{outline-color:#9FD3F2}
+.skip{background:#E9E4D8;color:#0E0F11}
+.nav{border-bottom-color:#3A3833}
+.badge{border-color:#E9E4D8}
+.nav nav a{color:#B9B2A3}
+.nav nav a:hover,.foot a:hover{color:#9FD3F2}
+.nav nav a.yt{background:#E9E4D8;color:#0E0F11}
+.nav nav a.yt:hover{background:#9FD3F2;color:#0E0F11}
+.strip{color:#B9B2A3}
+.folder{box-shadow:8px 8px 0 #2E3238}
+.card{box-shadow:6px 6px 0 #2E3238}
+.card:hover{box-shadow:8px 10px 0 #3E444C}
+.sec-head{border-bottom-color:#3A3833;color:#B9B2A3}
+.sec-h{color:#E9E4D8}
+.orders{box-shadow:8px 8px 0 #2E3238}
+.foot{color:#B9B2A3;border-top-color:#3A3833}
+.orders{color:#1A1714}
