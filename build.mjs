@@ -36,7 +36,7 @@ function parseFront(src, file) {
     if (kv[2] === '') { data[kv[1]] = []; listKey = kv[1]; } else { data[kv[1]] = unquote(kv[2]); listKey = null; }
   }
   // an empty "key:" only means a list for the list fields; otherwise it's just blank
-  for (const k of Object.keys(data)) if (Array.isArray(data[k]) && !data[k].length && !['steps', 'sources'].includes(k)) data[k] = '';
+  for (const k of Object.keys(data)) if (Array.isArray(data[k]) && !data[k].length && !['steps', 'sources', 'redact'].includes(k)) data[k] = '';
   return { data, body: m[2] };
 }
 
@@ -70,7 +70,7 @@ const all = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => {
   const date = new Date(data.date);
   if (isNaN(date)) throw new Error(`${f}: bad date "${data.date}"`);
   const sources = (data.sources || []).map((s) => { const [label, link] = s.split(/\s+\|\s+/); return { label: unquote(label), link: unquote(link || '') }; });
-  return { ...data, slug: f.replace(/\.md$/, ''), date, html: markdown(body), steps: (data.steps || []).map(unquote), sources };
+  return { ...data, slug: f.replace(/\.md$/, ''), date, html: markdown(body), steps: (data.steps || []).map(unquote), redact: (data.redact || []).map(unquote), sources };
 }).sort((a, b) => b.date - a.date);
 const stories = all.filter((s) => SHOW_FUTURE || s.date <= NOW);
 const scheduled = all.filter((s) => s.date > NOW);
@@ -218,6 +218,10 @@ write('404.html', layout({ title: 'Not found', desc: 'Page not found.', canonica
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${abs(p)}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${abs('sitemap.xml')}\n`);
 }
+
+// Second edition: the same stories as "case files", at /case/
+const { default: buildCase } = await import('./themes/case.mjs');
+buildCase({ all, stories, site, esc, inline, markdown, fmtDate, write, url, abs, aboutMd: parseFront(fs.readFileSync(path.join(ROOT, 'content', 'about.md'), 'utf8'), 'about.md').body });
 
 console.log(`Built ${stories.length} stor${stories.length === 1 ? 'y' : 'ies'} into dist/ (base ${BASE})`);
 if (scheduled.length && !SHOW_FUTURE) console.log(`Scheduled (not live yet): ${scheduled.map((s) => `${s.slug} @ ${s.date.toISOString()}`).join(', ')}`);
