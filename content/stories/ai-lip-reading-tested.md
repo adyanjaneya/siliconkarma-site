@@ -4,7 +4,7 @@ date: 2027-01-02T14:30:00Z
 tag: LIP READING
 subject: AI privacy
 summary: A viral clip claimed OpenAI's new model could read lips from silent video. Blind tests tell a more careful story, and the real privacy risks are your typing sounds, the heat on your keys and cameras close to a keypad.
-youtube:
+youtube: wCYIkDzHTQo
 video_format: wide
 status: Advisory
 video_label: "MUTE ISN'T SILENT."
