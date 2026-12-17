@@ -1,10 +1,10 @@
 ---
 title: The AI agent that hit 81 servers got into NASA too
-date: 2026-12-16T17:00:00Z
+date: 2026-12-16T15:28:36Z
 tag: NASA
 subject: Unpatched web servers
 summary: We now know who the NemesIIS AI agent hit, including NASA, the Energy Department and two nuclear sites. They were web servers, not the nuclear systems, and the fix was already out.
-youtube:
+youtube: DCZOhqSUkiM
 video_label: "NASA."
 steps:
   - If you run Microsoft web servers, check every one has the NemesIIS patch.

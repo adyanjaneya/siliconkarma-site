@@ -1,10 +1,10 @@
 ---
 title: Two bot accounts inside HashiCorp went rogue
-date: 2026-12-09T15:00:00Z
+date: 2026-12-08T22:15:07Z
 tag: HASHICORP
 subject: Supply chain
 summary: Two automation accounts at HashiCorp pushed malicious branches across 12 repositories, including Terraform providers. Nothing reached the main branches, but the stolen signing credentials are why it matters.
-youtube:
+youtube: efUSUk_bM64
 video_label: "ROGUE BOTS."
 steps:
   - Pin exact Terraform provider versions and commit your .terraform.lock.hcl file.

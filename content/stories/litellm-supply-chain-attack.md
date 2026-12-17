@@ -1,10 +1,10 @@
 ---
 title: The LiteLLM attack didn't need you to run the bad code
-date: 2026-12-08T15:00:00Z
+date: 2026-12-07T23:31:37Z
 tag: LITELLM
 subject: Supply chain
 summary: Attackers slipped a tiny file into a popular open-source AI package. Because of how Python starts up, it ran even if you never used the package, and it sent cloud and AI keys to the attacker.
-youtube:
+youtube: O7KqmTStrpA
 video_label: ".PTH"
 steps:
   - Pin your package versions and use lockfiles with hashes.
