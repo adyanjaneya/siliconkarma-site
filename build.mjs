@@ -35,7 +35,7 @@ function parseFront(src, file) {
     if (kv[2] === '') { data[kv[1]] = []; listKey = kv[1]; } else { data[kv[1]] = unquote(kv[2]); listKey = null; }
   }
   // an empty "key:" only means a list for the list fields; otherwise it's just blank
-  for (const k of Object.keys(data)) if (Array.isArray(data[k]) && !data[k].length && !['steps', 'sources', 'redact'].includes(k)) data[k] = '';
+  for (const k of Object.keys(data)) if (Array.isArray(data[k]) && !data[k].length && !['steps', 'sources'].includes(k)) data[k] = '';
   return { data, body: m[2] };
 }
 
@@ -60,19 +60,30 @@ function markdown(src) {
   return out.join('\n');
 }
 
-// ---------- load stories ----------
-const REQUIRED = ['title', 'date', 'tag', 'summary'];
-const dir = path.join(ROOT, 'content', 'stories');
-const all = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => {
-  const { data, body } = parseFront(fs.readFileSync(path.join(dir, f), 'utf8'), f);
-  for (const k of REQUIRED) if (!data[k]) throw new Error(`${f}: missing "${k}"`);
-  const date = new Date(data.date);
-  if (isNaN(date)) throw new Error(`${f}: bad date "${data.date}"`);
-  const sources = (data.sources || []).map((s) => { const [label, link] = s.split(/\s+\|\s+/); return { label: unquote(label), link: unquote(link || '') }; });
-  return { ...data, slug: f.replace(/\.md$/, ''), date, html: markdown(body), steps: (data.steps || []).map(unquote), redact: (data.redact || []).map(unquote), sources };
-}).sort((a, b) => b.date - a.date);
+// ---------- load stories and explainers ----------
+// Both are Markdown with front matter; anything dated in the future stays hidden until its day.
+function loadDir(name, required) {
+  const dir = path.join(ROOT, 'content', name);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => {
+    const { data, body } = parseFront(fs.readFileSync(path.join(dir, f), 'utf8'), f);
+    for (const k of required) if (!data[k]) throw new Error(`${name}/${f}: missing "${k}"`);
+    const date = new Date(data.date);
+    if (isNaN(date)) throw new Error(`${name}/${f}: bad date "${data.date}"`);
+    const sources = (data.sources || []).map((s) => { const [label, link] = s.split(/\s+\|\s+/); return { label: unquote(label), link: unquote(link || '') }; });
+    return { ...data, slug: f.replace(/\.md$/, ''), date, html: markdown(body), steps: (data.steps || []).map(unquote), sources };
+  }).sort((a, b) => b.date - a.date);
+}
+const all = loadDir('stories', ['title', 'date', 'tag', 'summary']);
 const stories = all.filter((s) => SHOW_FUTURE || s.date <= NOW);
-const scheduled = all.filter((s) => s.date > NOW);
+const allExplainers = loadDir('explainers', ['title', 'term', 'date', 'summary']);
+const explainers = allExplainers.filter((s) => SHOW_FUTURE || s.date <= NOW).sort((a, b) => a.term.localeCompare(b.term));
+const scheduled = [...all, ...allExplainers].filter((s) => s.date > NOW);
+// A link like ../other-slug/ to a page that isn't live yet becomes plain text, so readers never hit a 404.
+for (const [list, live] of [[stories, stories], [explainers, explainers]]) {
+  const ok = new Set(live.map((x) => x.slug));
+  for (const x of list) x.html = x.html.replace(/<a href="\.\.\/([a-z0-9-]+)\/">([^<]*)<\/a>/g, (m, slug, text) => (ok.has(slug) ? m : text));
+}
 
 // ---------- pages ----------
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -80,7 +91,7 @@ fs.cpSync(path.join(ROOT, 'public'), OUT, { recursive: true });
 
 // The design lives in themes/incident.mjs ("incident reports"). Swap the theme there; stories stay the same.
 const { default: buildTheme } = await import('./themes/incident.mjs');
-buildTheme({ all, stories, site, esc, inline, markdown, fmtDate, write, url, abs, aboutMd: parseFront(fs.readFileSync(path.join(ROOT, 'content', 'about.md'), 'utf8'), 'about.md').body });
+buildTheme({ all, stories, explainers, site, esc, inline, markdown, fmtDate, write, url, abs, aboutMd: parseFront(fs.readFileSync(path.join(ROOT, 'content', 'about.md'), 'utf8'), 'about.md').body });
 
 // RSS feed
 {
@@ -90,7 +101,7 @@ buildTheme({ all, stories, site, esc, inline, markdown, fmtDate, write, url, abs
 
 // Sitemap + robots
 {
-  const pages = ['', 'stories/', 'field-guide/', 'about/', ...stories.map((s) => `stories/${s.slug}/`)];
+  const pages = ['', 'stories/', 'field-guide/', 'about/', ...stories.map((s) => `stories/${s.slug}/`), ...(explainers.length ? ['explainers/', ...explainers.map((s) => `explainers/${s.slug}/`)] : [])];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${abs(p)}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${abs('sitemap.xml')}\n`);
 }

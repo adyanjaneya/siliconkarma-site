@@ -33,3 +33,22 @@ The `# …` notes above are explanations only: don't put them in a real file (th
 - About 400–700 words. End on the video's closing question.
 - Nothing about religion.
 - Check: `node build.mjs --future` must finish without errors.
+
+
+## Explainers (content/explainers/)
+
+Short, plain-English pages for the concepts behind the stories (prompt injection, least privilege...). One per explainer Short.
+
+```
+---
+title: How hidden text can hijack an AI agent   # plain-English headline
+term: Prompt injection                          # the concept; explainers are listed A-Z by this
+date: 2026-12-03T15:00:00Z                      # goes live with its Short
+summary: One sentence that defines the term.
+youtube: ze2LjxABLlI
+steps:                                          # shown as "How to defend"
+  - One practical defence.
+---
+```
+
+Same rules as stories: only what the video says, calm voice, 200-350 words. Link related terms with `[text](../other-slug/)`; links to pages that aren't live yet turn into plain text automatically.

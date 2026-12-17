@@ -2,7 +2,7 @@
 // Every story is logged like a calm security-team incident report: sources = references,
 // the video = the briefing, steps = standing orders. No crime words, no hidden text.
 export default function buildIncident(ctx, { dir = '' } = {}) {
-  const { all, stories, site, esc, inline, markdown, fmtDate, write: writeRoot, url: rootUrl, abs, aboutMd } = ctx;
+  const { all, stories, explainers = [], site, esc, inline, markdown, fmtDate, write: writeRoot, url: rootUrl, abs, aboutMd } = ctx;
   const url = (p = '') => rootUrl((dir ? dir + '/' : '') + p.replace(/^\//, ''));
   const write = (rel, html) => writeRoot(dir ? `${dir}/${rel}` : rel, html);
 
@@ -26,7 +26,7 @@ export default function buildIncident(ctx, { dir = '' } = {}) {
     } else {
       items.push(`<a class="tape" href="${yt(s)}" rel="noopener" target="_blank" aria-label="Watch the video briefing on YouTube"><span class="exh">BRIEFING · VIDEO</span><span class="tape-title">${esc(s.video_label || s.title)}</span><span class="tape-play"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F3EFE6"/><path d="M16 12 L29 20 L16 28 Z" fill="#1A1714"/></svg>WATCH THE BRIEFING</span></a>`);
     }
-    return `<aside class="evidence" aria-label="Sources"><div class="ev-h">SOURCES</div>${items.join('')}</aside>`;
+    return `<aside class="evidence" aria-label="${s.sources.length ? 'Sources' : 'Video'}"><div class="ev-h">${s.sources.length ? 'SOURCES' : 'VIDEO'}</div>${items.join('')}</aside>`;
   }
 
   function report(s, { full = false } = {}) {
@@ -80,7 +80,7 @@ ${refs(s)}
 <div class="wrap">
 <header class="nav">
 <a class="brand" href="${url()}"><span class="wordmark">SILICON KARMA</span><span class="badge">INCIDENT REPORTS</span></a>
-<nav aria-label="Main"><a href="${url()}">Latest</a><a href="${url('stories/')}">Incident log</a><a href="${url('field-guide/')}">Field guide</a><a href="${url('about/')}">About</a><a class="yt" href="${site.youtube}" rel="noopener" target="_blank">Watch on YouTube</a></nav>
+<nav aria-label="Main"><a href="${url()}">Latest</a><a href="${url('stories/')}">Incident log</a><a href="${url('field-guide/')}">Field guide</a>${explainers.length ? `<a href="${url('explainers/')}">Explainers</a>` : ''}<a href="${url('about/')}">About</a><a class="yt" href="${site.youtube}" rel="noopener" target="_blank">Watch on YouTube</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -98,7 +98,7 @@ ${body}
   {
     const [lead, ...rest] = stories;
     const body = lead
-      ? `${strip('Every AI security story in the news gets an incident report.')}${report(lead)}${log(rest)}${orders(stories.find((s) => s.steps.length))}`
+      ? `${strip('Every AI security story in the news gets an incident report.')}${report(lead)}${log(rest)}${orders(stories.find((s) => s.steps.length))}${explainerCards(explainers)}`
       : `${strip('Every AI security story in the news gets an incident report.')}<section class="folder-wrap"><div class="tab">INCIDENT SK-0001</div><div class="folder paper"><div class="folder-main"><h1 class="case-h">The first report is on its way.</h1></div></div></section>`;
     write('index.html', layout({ title: '', desc: site.description, canonical: '', body }));
   }
@@ -118,6 +118,31 @@ ${body}
   }
 
   write('about/index.html', layout({ title: 'About', desc: site.description, canonical: 'about/', body: `<section class="folder-wrap"><div class="tab">ABOUT THIS DESK</div><article class="folder paper"><div class="folder-main"><h1 class="case-h">About Silicon Karma</h1><div class="prose">${markdown(aboutMd)}</div></div></article></section>` }));
+
+  // ---------- explainers: short, plain-English pages for the terms behind the stories ----------
+  function explainerCards(list, { title = 'EXPLAINERS', note = 'THE TERMS BEHIND THE STORIES', h = 'h2' } = {}) {
+    if (!list.length) return '';
+    const cards = list.map((e) => `<a class="card" href="${url(`explainers/${e.slug}/`)}"><span class="card-tab">EXPLAINER</span><span class="card-title">${esc(e.term)}</span><span class="card-sub">${esc(e.title)}</span></a>`).join('\n');
+    return `<section class="archive"><div class="sec-head"><${h} class="sec-h">${title}</${h}><span>${note}</span></div><div class="grid">${cards}</div></section>`;
+  }
+  for (const e of explainers) {
+    const others = explainers.filter((o) => o !== e);
+    const body = `<section class="folder-wrap">
+<div class="tab">EXPLAINER · ${esc(e.term.toUpperCase())}</div>
+<article class="folder paper">
+<div class="stamp" aria-hidden="true">EXPLAINER</div>
+<div class="folder-main"><div class="filed">TERM: ${esc(e.term.toUpperCase())} · ${readMins(e)} MIN READ</div>
+<h1 class="case-h">${esc(e.title)}</h1>
+<p class="finding"><b>IN ONE LINE:</b> ${esc(e.summary)}</p>
+<div class="prose">${e.html}</div></div>
+${refs(e)}
+</article>
+</section>${orders(e, { title: 'HOW TO DEFEND', label: 'STANDING ORDERS' })}${explainerCards(others, { title: 'MORE EXPLAINERS', note: 'PLAIN-ENGLISH GUIDES' })}`;
+    write(`explainers/${e.slug}/index.html`, layout({ title: e.title, desc: e.summary, canonical: `explainers/${e.slug}/`, body }));
+  }
+  if (explainers.length) {
+    write('explainers/index.html', layout({ title: 'Explainers', desc: 'Plain-English guides to the AI security terms behind the stories.', canonical: 'explainers/', body: `${strip('Plain-English guides to the terms behind the stories. Each one has a short video.')}${explainerCards(explainers, { title: 'EXPLAINERS', h: 'h1', note: `${explainers.length} GUIDE${explainers.length === 1 ? '' : 'S'}` })}` }));
+  }
 
   write('404.html', layout({ title: 'Not found', desc: 'Page not found.', canonical: '404.html', body: `<section class="folder-wrap"><div class="tab">ERROR 404</div><article class="folder paper"><div class="folder-main"><h1 class="case-h">No report on file here.</h1><p class="finding">It may have moved. Every report is still in the incident log.</p><div class="ctas"><a class="btn" href="${url('stories/')}">OPEN THE INCIDENT LOG →</a></div></div></article></section>` }));
 }

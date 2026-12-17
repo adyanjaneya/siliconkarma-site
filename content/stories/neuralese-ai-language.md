@@ -39,7 +39,7 @@ In the authors' own tests across nine benchmarks, the agents ran about **four ti
 
 ## Why security people are nervous
 
-Today, many AI models write out their thinking before they act. It's called a **chain of thought**. It's messy and doesn't always tell the whole truth, but it's one of the few places we can actually look. If an agent is tricked by a hidden instruction on a web page, or tries to cheat on a test, sometimes you can catch it in the text.
+Today, many AI models write out their thinking before they act. It's called a **chain of thought**. It's messy and doesn't always tell the whole truth, but it's one of the few places we can actually look. If an agent is tricked by [a hidden instruction on a web page](../../explainers/prompt-injection/), or tries to cheat on a test, sometimes you can catch it in the text.
 
 Take the English away and that window closes. If one agent passes a poisoned message to another, your monitoring sees numbers. You'll still see what the agent does in the end, just not why, and by then it's done.
 
