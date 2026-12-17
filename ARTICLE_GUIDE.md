@@ -11,6 +11,10 @@ from: Ottawa, Canada                # the inbox "from" line
 tag: CANADA                         # short label, capitals
 summary: One or two sentences for the home page, Google and link previews.
 youtube:                            # video ID once it's live, e.g. dQw4w9WgXcQ. Blank = link to the channel.
+subject: Voice clones                # case files edition: "SUBJECT:" line (optional, defaults to tag)
+redact:                              # case files edition: phrases from the summary shown as black bars
+  - small bills
+  - family safe word
 video_label: "IT'S YOUR SON."       # big text on the video card when there's no ID yet
 steps:                              # optional: what_to_do.txt. Leave it out if the story has no real steps.
   - One calm, practical thing a viewer can do.
