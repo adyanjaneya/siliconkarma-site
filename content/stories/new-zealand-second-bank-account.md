@@ -1,15 +1,10 @@
 ---
 title: New Zealand told people to open a second bank account
 date: 2026-12-19T15:00:00Z
-file: nz_second_account.txt
-from: Wellington, New Zealand
 tag: NEW ZEALAND
 summary: New Zealand's first-ever cyber advisory reads like an earthquake drill, and its central bank suggests a second account at a different bank. Here's what's on the list, and why now.
 youtube:
 subject: Banks offline
-redact:
-  - earthquake drill
-  - second account at a different bank
 video_label: "BANK OFFLINE."
 steps:
   - Ask yourself whether you could pay for groceries if your bank went offline for three days.

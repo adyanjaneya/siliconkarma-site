@@ -1,10 +1,10 @@
-// "Incident reports" edition, built into dist/incident/ from the same stories.
+// "Incident reports" theme: builds every page of the site from the stories.
 // Every story is logged like a calm security-team incident report: sources = references,
 // the video = the briefing, steps = standing orders. No crime words, no hidden text.
-export default function buildIncident(ctx, { dir = 'incident' } = {}) {
+export default function buildIncident(ctx, { dir = '' } = {}) {
   const { all, stories, site, esc, inline, markdown, fmtDate, write: writeRoot, url: rootUrl, abs, aboutMd } = ctx;
-  const url = (p = '') => rootUrl(dir + '/' + p.replace(/^\//, ''));
-  const write = (rel, html) => writeRoot(`${dir}/${rel}`, html);
+  const url = (p = '') => rootUrl((dir ? dir + '/' : '') + p.replace(/^\//, ''));
+  const write = (rel, html) => writeRoot(dir ? `${dir}/${rel}` : rel, html);
 
   // Incident numbers follow publish order across all stories (scheduled ones too), so a
   // number never changes when a scheduled story goes live. A story can pin one with `case_id:`.
@@ -73,9 +73,7 @@ ${refs(s)}
 <link rel="alternate" type="application/rss+xml" title="Silicon Karma" href="${rootUrl('feed.xml')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="${rootUrl('case/case.css')}">
-<link rel="stylesheet" href="${rootUrl('case/light.css')}">
-<link rel="stylesheet" href="${rootUrl('case/incident.css')}">
+<link rel="stylesheet" href="${rootUrl('styles.css')}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -120,4 +118,6 @@ ${body}
   }
 
   write('about/index.html', layout({ title: 'About', desc: site.description, canonical: 'about/', body: `<section class="folder-wrap"><div class="tab">ABOUT THIS DESK</div><article class="folder paper"><div class="folder-main"><h1 class="case-h">About Silicon Karma</h1><div class="prose">${markdown(aboutMd)}</div></div></article></section>` }));
+
+  write('404.html', layout({ title: 'Not found', desc: 'Page not found.', canonical: '404.html', body: `<section class="folder-wrap"><div class="tab">ERROR 404</div><article class="folder paper"><div class="folder-main"><h1 class="case-h">No report on file here.</h1><p class="finding">It may have moved. Every report is still in the incident log.</p><div class="ctas"><a class="btn" href="${url('stories/')}">OPEN THE INCIDENT LOG →</a></div></div></article></section>` }));
 }

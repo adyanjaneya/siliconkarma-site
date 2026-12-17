@@ -1,6 +1,6 @@
 # Silicon Karma website
 
-The KarmaOS-style site for Silicon Karma. Every video gets a written story here.
+The Silicon Karma site, styled as calm incident reports (theme: `themes/incident.mjs`, `public/styles.css`). Every video gets a written story here.
 
 - **No dependencies.** `node build.mjs` turns `content/` into a static site in `dist/`.
 - **Stories** are Markdown files in `content/stories/`. The file name is the web address.

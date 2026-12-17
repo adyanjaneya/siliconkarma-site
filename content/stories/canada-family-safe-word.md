@@ -1,15 +1,10 @@
 ---
 title: Canada just told every family to pick a secret word
 date: 2026-12-17T15:00:00Z
-file: canada_safe_word.txt
-from: Ottawa, Canada
 tag: CANADA
 summary: Ottawa's new cyberattack checklist asks for 72 hours of supplies, cash in small bills, and a family safe word. Here's why a word beats a voice clone, and how to set one up in five minutes.
 youtube:
 subject: Voice clones
-redact:
-  - small bills
-  - family safe word
 video_label: "IT'S YOUR SON."
 steps:
   - Pick a family safe word. Nothing that's on social media: no pet names, no street names, no birthdays.
