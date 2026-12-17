@@ -200,7 +200,7 @@ let muted = false, started = false;
 function fade(a, to, ms) {
   clearInterval(a._f); const from = a.volume, t0 = performance.now();
   if (to > 0 && a.paused) a.play().catch(() => {});
-  a._f = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); a.volume = muted ? 0 : from + (to - from) * k; if (k >= 1) { clearInterval(a._f); if (to === 0) a.pause(); } }, 40);
+  a._f = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); const e = to < from ? 1 - (1 - k) * (1 - k) : k; a.volume = muted ? 0 : Math.max(0, Math.min(1, from + (to - from) * e)); if (k >= 1) { clearInterval(a._f); if (to === 0) a.pause(); } }, 40);
 }
 function begin() {
   if (started) return; started = true;
@@ -221,14 +221,14 @@ function finale(delay) {
     fade(bed, 0.6, 1500);
     setTimeout(() => { $("#fin").classList.add("show"); bell(0.5); }, delay);
     setTimeout(() => bell(0.35), delay + 900);
-    setTimeout(() => fade(bed, 0, 12000), delay + 8000);
+    setTimeout(() => fade(bed, 0, 5000), delay + 3200);
   } else {
     fade(bed, 0.15, 800);
     setTimeout(() => { $("#fin").classList.add("show"); snd("hf-chime.mp3", 0.4); fade(bed, 0, 1200); sting.currentTime = 0; sting.volume = muted ? 0 : 0.7; sting.play().catch(() => {}); }, delay);
     setTimeout(() => { theme.currentTime = 0; fade(theme, 0.6, 2000); }, delay + 2600);
   }
-  setTimeout(() => { document.body.style.transition = "opacity 1.2s"; document.body.style.opacity = 0; }, delay + 5200);
-  setTimeout(() => { location.href = "../"; }, delay + 6500);
+  setTimeout(() => { document.body.style.transition = "opacity 1.6s"; document.body.style.opacity = 0; }, delay + 6600);
+  setTimeout(() => { location.href = "../"; }, delay + 8600);
 }
 
 /* 1. ribbon: scissors follow the pointer over the ribbon */
