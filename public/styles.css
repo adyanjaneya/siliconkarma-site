@@ -176,3 +176,4 @@ body{background:#0E0F11;color:#E9E4D8;background-image:radial-gradient(rgba(233,
 .orders{box-shadow:8px 8px 0 #2E3238}
 .foot{color:#B9B2A3;border-top-color:#3A3833}
 .orders{color:#1A1714}
+.embed.wide{aspect-ratio:16/9;max-height:none}

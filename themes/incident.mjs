@@ -22,7 +22,7 @@ export default function buildIncident(ctx, { dir = '' } = {}) {
       return x.link ? `<a class="slip ${tilt}" href="${esc(x.link)}" rel="noopener" target="_blank">${inner}</a>` : `<div class="slip ${tilt}">${inner}</div>`;
     });
     if (s.youtube) {
-      items.push(`<div class="tape"><span class="exh">BRIEFING · VIDEO</span><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.youtube)}" title="${esc(s.title)} (video)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>`);
+      items.push(`<div class="tape"><span class="exh">BRIEFING · VIDEO</span><div class="embed${s.video_format === 'wide' ? ' wide' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.youtube)}" title="${esc(s.title)} (video)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>`);
     } else {
       items.push(`<a class="tape" href="${yt(s)}" rel="noopener" target="_blank" aria-label="Watch the video briefing on YouTube"><span class="exh">BRIEFING · VIDEO</span><span class="tape-title">${esc(s.video_label || s.title)}</span><span class="tape-play"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F3EFE6"/><path d="M16 12 L29 20 L16 28 Z" fill="#1A1714"/></svg>WATCH THE BRIEFING</span></a>`);
     }

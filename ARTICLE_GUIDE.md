@@ -9,6 +9,7 @@ date: 2026-12-17T15:00:00Z          # when it goes live (UTC). Match the video's
 tag: CANADA                         # short label, capitals
 summary: One or two sentences for the home page, Google and link previews.
 youtube:                            # video ID once it's live, e.g. dQw4w9WgXcQ. Blank = link to the channel.
+video_format: wide                   # only for long-form (16:9) videos; leave out for Shorts
 subject: Voice clones                # the "TYPE:" line on the report (optional, defaults to tag)
 status: Advisory                     # the stamp (optional): Advisory if there are steps, else Logged. Calm words only, e.g. Monitoring, Resolved.
 video_label: "IT'S YOUR SON."       # big text on the briefing card when there's no ID yet
