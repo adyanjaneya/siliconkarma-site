@@ -1,0 +1,30 @@
+/* Case files on a light desk: loaded after case.css */
+body{background:#F3EFE6;color:#1A1714;background-image:radial-gradient(rgba(26,23,20,.14) 1px,transparent 1px);background-size:20px 20px}
+:focus-visible{outline-color:#B3201C}
+.skip{background:#1A1714;color:#F3EFE6}
+
+.nav{border-bottom:2px solid #1A1714}
+.badge{border-color:#1A1714}
+.nav nav a{color:#4A443B}
+.nav nav a:hover{color:#B3201C}
+.nav nav a.yt{background:#1A1714;color:#F3EFE6}
+.nav nav a.yt:hover{background:#B3201C;color:#fff}
+.strip{color:#4A443B}
+
+/* folders get a crisp edge so they sit on the paper desk */
+.tab,.card-tab{border:2px solid #1A1714;border-bottom:0}
+.tab{top:-32px}
+.folder{border:2px solid #1A1714;box-shadow:8px 8px 0 #1A1714}
+.card{border:2px solid #1A1714;box-shadow:6px 6px 0 #1A1714}
+.card:hover{transform:translate(-2px,-4px);box-shadow:8px 10px 0 #1A1714}
+.card-tab{top:-30px;left:-2px}
+.tab{left:0}
+.slip{border:1.5px solid rgba(26,23,20,.35)}
+
+.sec-head{border-bottom:2px solid #1A1714;color:#4A443B}
+.sec-h{color:#1A1714}
+.orders{background:#FFFDF7;border:2px dashed #1A1714}
+.kicker{color:#B3201C}
+.orders h2 a:hover{color:#B3201C}
+.foot{color:#4A443B;border-top:2px solid #1A1714;margin-top:56px;padding-top:24px}
+.foot a:hover{color:#B3201C}

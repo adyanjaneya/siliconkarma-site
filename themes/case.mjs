@@ -1,8 +1,9 @@
 // "Case files" edition of the site, built into dist/case/ from the same stories.
 // Every story becomes a case folder: evidence = sources + video, standing orders = steps.
-export default function buildCase(ctx) {
-  const { all, stories, site, esc, inline, markdown, fmtDate, write, url: rootUrl, abs, aboutMd } = ctx;
-  const url = (p = '') => rootUrl('case/' + p.replace(/^\//, ''));
+export default function buildCase(ctx, { dir = 'case', light = false } = {}) {
+  const { all, stories, site, esc, inline, markdown, fmtDate, write: writeRoot, url: rootUrl, abs, aboutMd } = ctx;
+  const url = (p = '') => rootUrl(dir + '/' + p.replace(/^\//, ''));
+  const write = (rel, html) => writeRoot(rel.replace(/^case\//, dir + '/'), html);
 
   // Case numbers follow publish order across all stories (scheduled ones too), so a
   // number never changes when a scheduled story goes live. A story can pin one with `case_id:`.
@@ -80,7 +81,7 @@ ${exhibits(s)}
 <link rel="alternate" type="application/rss+xml" title="Silicon Karma" href="${rootUrl('feed.xml')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="${url('case.css')}">
+<link rel="stylesheet" href="${rootUrl('case/case.css')}">${light ? `\n<link rel="stylesheet" href="${rootUrl('case/light.css')}">` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

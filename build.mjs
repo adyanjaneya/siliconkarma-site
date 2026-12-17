@@ -221,7 +221,11 @@ write('404.html', layout({ title: 'Not found', desc: 'Page not found.', canonica
 
 // Second edition: the same stories as "case files", at /case/
 const { default: buildCase } = await import('./themes/case.mjs');
-buildCase({ all, stories, site, esc, inline, markdown, fmtDate, write, url, abs, aboutMd: parseFront(fs.readFileSync(path.join(ROOT, 'content', 'about.md'), 'utf8'), 'about.md').body });
+const caseCtx = { all, stories, site, esc, inline, markdown, fmtDate, write, url, abs, aboutMd: parseFront(fs.readFileSync(path.join(ROOT, 'content', 'about.md'), 'utf8'), 'about.md').body };
+buildCase(caseCtx);
+buildCase(caseCtx, { dir: 'case-light', light: true }); // same design on a light desk
+const { default: buildIncident } = await import('./themes/incident.mjs');
+buildIncident(caseCtx); // calm incident-report edition at /incident/
 
 console.log(`Built ${stories.length} stor${stories.length === 1 ? 'y' : 'ies'} into dist/ (base ${BASE})`);
 if (scheduled.length && !SHOW_FUTURE) console.log(`Scheduled (not live yet): ${scheduled.map((s) => `${s.slug} @ ${s.date.toISOString()}`).join(', ')}`);
