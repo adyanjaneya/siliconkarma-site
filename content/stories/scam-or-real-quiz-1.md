@@ -1,6 +1,6 @@
 ---
 title: "Scam or real? Three messages, answers explained"
-date: 2026-12-21T15:00:00Z
+date: 2026-12-22T15:00:00Z
 tag: SCAM CHECK
 summary: A parcel fee, a bank login code, and a gift card request from your boss. Two are scams. Here's which ones, and the signs that give them away.
 subject: Quiz

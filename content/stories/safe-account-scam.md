@@ -1,6 +1,6 @@
 ---
 title: Your bank calls about fraud. It's the scam.
-date: 2026-12-21T15:00:00Z
+date: 2026-12-20T15:00:00Z
 tag: SCAM CHECK
 summary: The caller ID matches your bank, and they say your money is in danger. If they ask you to move it to a "safe account", you're talking to the criminal.
 subject: Bank impersonation
