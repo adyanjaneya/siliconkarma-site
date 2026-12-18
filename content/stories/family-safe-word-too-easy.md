@@ -3,6 +3,7 @@ title: Your family safe word is probably too easy
 date: 2026-12-18T15:00:00Z
 tag: SAFE WORD
 summary: A family safe word only works if a scammer can't guess it. Here's how to pick one that isn't sitting on your Facebook page, and how to use it on a call.
+youtube: lpvYw6o0W08
 subject: Voice clones
 status: Advisory
 video_label: "TOO EASY."
