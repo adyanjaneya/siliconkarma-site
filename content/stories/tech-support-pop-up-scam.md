@@ -1,6 +1,6 @@
 ---
 title: Your computer says "Call Microsoft." Don't.
-date: 2026-12-23T15:00:00Z
+date: 2026-12-27T15:00:00Z
 tag: SCAM CHECK
 summary: A red warning fills your screen, an alarm beeps, and there's a number to call. Here's how the tech support pop-up scam works, and the simple way out.
 subject: Tech support scam
