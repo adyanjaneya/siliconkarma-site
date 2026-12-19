@@ -6,6 +6,7 @@ summary: It starts with a lost phone and a new number, then asks for money. Here
 subject: Impersonation
 status: Advisory
 video_label: "HI MUM."
+youtube: uDcJY2dtq7Y
 steps:
   - New number asking for money? Stop before you reply.
   - Call your child on their old number, the one you already have.
