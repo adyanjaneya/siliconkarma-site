@@ -1,6 +1,6 @@
 ---
 title: The 5 hacks that defined 2026
-date: 2026-12-26T15:00:00Z
+date: 2026-12-30T15:00:00Z
 tag: YEAR IN REVIEW
 subject: Year in review
 status: Year review

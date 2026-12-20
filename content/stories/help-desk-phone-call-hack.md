@@ -1,6 +1,6 @@
 ---
 title: The $100M hack that started with a phone call
-date: 2026-12-24T15:00:00Z
+date: 2026-12-26T15:00:00Z
 tag: SOCIAL ENGINEERING
 subject: Help desk impersonation
 summary: Nova Scotia, MGM Resorts, Clorox and Marks & Spencer. No clever virus, no secret software flaw. Just someone pretending to be IT support, or pretending to be you when they call it.
