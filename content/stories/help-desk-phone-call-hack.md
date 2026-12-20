@@ -7,6 +7,7 @@ summary: Nova Scotia, MGM Resorts, Clorox and Marks & Spencer. No clever virus, 
 video_format: wide
 status: Advisory
 video_label: "JUST ONE CALL."
+youtube: UC_V7Ir9aaw
 steps:
   - If a call, a text or a pop-up says it's "support", hang up or close it.
   - Find the number yourself, on your card, a bill or the official website.
