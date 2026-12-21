@@ -1,6 +1,6 @@
 ---
 title: The scam website was built while he was being scammed
-date: 2026-12-21T15:00:00Z
+date: 2027-12-31T15:00:00Z
 tag: SCAM CHECK
 summary: A Calgary man's crypto account showed more than $840,000. None of it was real. CBC traced the fake site to AI coding tools, and the timeline lines up with the scammer's texts.
 subject: Investment fraud

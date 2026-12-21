@@ -1,6 +1,6 @@
 ---
 title: Could AI really wipe us out? A calm look
-date: 2026-12-22T14:30:00Z
+date: 2027-12-31T14:30:00Z
 tag: AI RISK
 subject: AI risk
 status: Explainer
