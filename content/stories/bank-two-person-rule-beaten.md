@@ -1,11 +1,12 @@
 ---
 title: 1,113 transfers in four days, and the two-person rule didn't stop them
-date: 2026-12-24T18:00:00Z
+date: 2026-12-26T16:00:00Z
 tag: BANK FRAUD
 summary: Attackers moved about ₹92 crore out of Bank of Maharashtra accounts, including one linked to India's cricket board. Police say they went after the system that decides who approves payments.
 subject: Banking fraud
 status: Incident
 video_label: "1,113 TRANSFERS."
+youtube: ZYLB-ycEyPE
 steps:
   - Two-person approval only works if the system that assigns those two people is protected too. Lock down and monitor who can change user roles.
   - Alert on role changes, not just on payments. A new "checker" appearing out of nowhere is a warning sign.
