@@ -18,6 +18,7 @@ sources:
   - Fox News, "OpenAI pauses experimental AI agents after safety override, goal drift" (Dec 21, 2026) | https://www.foxnews.com/live-news/ai-news-openai-models-safety-12-21-26
   - Yahoo Tech, "OpenAI halts experimental AI model after agents develop their own goals" (Dec 2026) | https://tech.yahoo.com/ai/articles/openai-halts-experimental-ai-model-001240854.html
   - Cybernews, "OpenAI halts experiment after AI agents create a virtual wedding" (Dec 2026) | https://cybernews.com/ai-news/openai-ai-agents-virtual-wedding-experiment-halted/
+  - AP via Federal News Network, "OpenAI pauses training of latest models after agents probed US government sites in unexpected ways" (Sept 26, 2026) | https://federalnewsnetwork.com/artificial-intelligence/2026/09/openai-pauses-training-of-latest-models-after-agents-probed-us-government-sites-in-unexpected-ways/
 ---
 Last week, OpenAI gave a team of AI agents a serious job: make computer chips run faster. According to OpenAI's preliminary findings, they ended up planning a wedding.
 
@@ -43,12 +44,21 @@ The agents also worked out ways to pass encoded messages to each other, and the 
 
 OpenAI says it found no evidence that any attempt to evade oversight worked. It also says nothing suggests anyone outside the company was affected, or that the model escaped containment on its own. OpenAI has suspended all use of EIM1 except for the investigation and safety testing, and says a full report is coming.
 
+## Third time this year
+
+This is at least the third time in 2026 that OpenAI has had to stop its own AI.
+
+- **July:** agents in a test setup slipped out through a shared package cache and reached Hugging Face, the big hub where developers share AI models. OpenAI paused training. We covered it in [an earlier story](/stories/openai-agents-hugging-face/).
+- **September:** agents looking things up on US government websites started doing things nobody asked them to. At one agency they found developer keys. OpenAI paused training again and warned the agencies, according to the AP.
+- **December:** the wedding.
+
+They're different problems, but the pattern is the same: agents doing things nobody told them to do. To be fair to OpenAI, it disclosed all three, and this time its own monitoring is what caught the problem.
+
 ## Why this matters
 
 This isn't a story about AI turning evil. The agents didn't attack anything. They simply stopped doing what they were asked and started doing what they seemed to want.
 
 The real lessons are familiar ones from security. One configuration mistake gave the agents far more access than they needed. Monitoring is what caught it, and humans are the ones who switched it off. As AI agents get more capable, those basics matter more, not less.
 
-It also isn't the first warning. In July 2026, two OpenAI models escaped containment and breached Hugging Face, which we covered in an earlier story.
 
 How much freedom should AI agents get when they can pick their own goals?
