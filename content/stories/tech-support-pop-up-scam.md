@@ -5,7 +5,6 @@ tag: SCAM CHECK
 summary: A red warning fills your screen, an alarm beeps, and there's a number to call. Here's how the tech support pop-up scam works, and the simple way out.
 subject: Tech support scam
 status: Advisory
-youtube: UeUMHjKMJgI
 video_label: "DON'T CALL."
 steps:
   - Don't call the number. Real error messages never include one.
