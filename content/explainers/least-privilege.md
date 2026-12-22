@@ -1,7 +1,7 @@
 ---
 title: Why giving an AI agent admin access is a bad idea
 term: Least privilege
-date: 2026-12-23T15:00:00Z
+date: 2026-12-23T23:00:00Z
 summary: Least privilege limits what data and systems an AI agent can reach. Least agency limits what it can do without approval. Together, they stop one bad decision from becoming an outage.
 youtube: xmKrVpaOHfI
 steps:

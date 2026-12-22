@@ -1,7 +1,7 @@
 ---
 title: Why AI approval popups fail
 term: Approval fatigue
-date: 2026-12-20T15:00:00Z
+date: 2026-12-24T14:00:00Z
 summary: When an AI agent asks for permission too often, people stop reading and start clicking yes. Then the one risky request slips through with everything else.
 youtube: N3wKvtOH1wQ
 steps:

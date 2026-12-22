@@ -1,7 +1,7 @@
 ---
 title: How one compromised AI agent poisons the whole chain
 term: Agent-to-agent trust
-date: 2026-12-29T15:00:00Z
+date: 2026-12-29T23:00:00Z
 summary: When AI agents pass work to each other, they often trust each other's messages blindly. If one agent is manipulated, it can pass poisoned instructions to another agent with stronger tools.
 youtube: ykdymch5i6g
 steps:
