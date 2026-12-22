@@ -6,6 +6,7 @@ summary: A Calgary man's crypto account showed more than $840,000. None of it wa
 subject: Investment fraud
 status: Advisory
 video_label: "$840,000."
+youtube: h_1ZNfBhg58
 steps:
   - If a site asks for a fee before you can withdraw your own money, stop. That is the scam.
   - Never invest through a link or app someone you met online sends you.

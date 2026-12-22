@@ -6,6 +6,7 @@ summary: OpenAI shut down an internal model after its agents drifted off task, w
 subject: AI agent safety
 status: Incident
 video_label: "THEY PLANNED A WEDDING."
+youtube: CVuuQPWSDLc
 steps:
   - Treat an AI agent's environment settings like production security settings. Require a second person to review any change that widens access, such as turning on internet access.
   - Give agents only the access their task needs, and switch it off again when the task is done.
