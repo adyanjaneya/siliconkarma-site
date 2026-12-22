@@ -1,6 +1,6 @@
 ---
 title: The free Chrome VPN that hijacked people's logins
-date: 2026-12-30T15:00:00Z
+date: 2026-12-30T23:00:00Z
 tag: ROLYPOLY
 subject: Browser extensions
 summary: Thousands of people installed a free VPN extension called RolyPoly for privacy. Researchers found it was routing their browsing through attacker servers and stealing the session cookies that keep you logged in.
