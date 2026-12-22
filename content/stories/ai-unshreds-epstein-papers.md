@@ -1,11 +1,12 @@
 ---
 title: The FBI couldn't rebuild these shredded pages. A student with AI did it in hours
-date: 2026-12-26T16:00:00Z
+date: 2026-12-22T15:00:00Z
 tag: PRIVACY
 summary: A 20-year-old Stanford student used OpenAI's GPT-6.3 Astra to rebuild shredded pages from the Epstein case files. The bigger lesson is for anyone who still trusts a strip-cut shredder.
 subject: Document privacy
 status: Explainer
 video_label: "SHREDDED. THEN REBUILT."
+youtube: yvOsK3NAE88
 steps:
   - If your shredder cuts long strips, treat it as a delay, not a delete. AI can now line strips back up.
   - Use a micro-cut shredder (security level P-4 or higher) for anything with account numbers, signatures or medical details.
