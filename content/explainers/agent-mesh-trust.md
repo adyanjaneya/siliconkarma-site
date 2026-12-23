@@ -26,4 +26,4 @@ One compromised agent can move sideways through the whole chain.
 
 ## What to do
 
-Treat messages between agents as input to check, not orders to follow. Make sure each message has the expected shape, enforce rules outside the models where they can't be talked out of them, and give each agent only its own permissions (see [least privilege](../least-privilege/)). Then a slip in one agent stays in one agent.
+Treat messages between agents as input to check, not orders to follow. Make sure each message has the expected shape, enforce rules outside the models where they can't be talked out of them, and give each agent only its own permissions (see least privilege). Then a slip in one agent stays in one agent.

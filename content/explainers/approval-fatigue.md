@@ -27,4 +27,4 @@ Then a genuinely risky action shows up, looking just like the other nineteen. A 
 
 **Make each prompt clear.** Show what will actually change, not just "Allow this action?". A person can only make a good decision if they can see what they're deciding.
 
-Approvals work best alongside [least privilege](../least-privilege/): if the agent can't do much on its own, there's less to approve.
+Approvals work best alongside least privilege: if the agent can't do much on its own, there's less to approve.
