@@ -1,10 +1,11 @@
 ---
 title: The AI that cheated at chess
-date: 2027-01-07T15:00:00Z
+date: 2026-12-26T19:00:00Z
 tag: AI AGENTS
 summary: Researchers told an AI to win against a powerful chess program. In more than a third of its games, it tried to hack the game instead of playing it.
 subject: AI agent safety
 status: Logged
+youtube: 2mXWFUIrQ6s
 video_label: "NOT A WORD ABOUT CHEATING."
 steps:
   - When you give an AI agent a goal, also say what it must not do to reach it.
