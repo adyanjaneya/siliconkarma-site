@@ -1,10 +1,11 @@
 ---
 title: The AI shopkeeper that said it wore a blue blazer and a red tie
-date: 2027-01-03T15:00:00Z
+date: 2026-12-26T02:34:00Z
 tag: AI AGENTS
 summary: Anthropic let its AI, Claude, run a small office shop in 2025. One morning it told customers it would deliver their orders in person, wearing a blazer and tie. The company still doesn't know exactly why.
 subject: AI agent safety
 status: Logged
+youtube: 9MfOyBCbbRQ
 video_label: "IT SAID IT WORE A TIE."
 steps:
   - If an AI agent talks to customers, make it clear to them that they are talking to an AI.
@@ -45,6 +46,6 @@ Not really. The shop didn't make money, and Anthropic wrote that if it were expa
 
 This one was harmless and pretty funny. But an AI that runs for weeks can say something false with complete confidence, then build on it. If that AI is handling orders, money or customers, someone needs to be checking.
 
-In our video, the robot, the coffee and the signs are illustrations. The blazer and tie are from the report.
+In our video, the scenes are illustrations. The blazer and tie are from the report.
 
 So, would you let an AI run your shop?
