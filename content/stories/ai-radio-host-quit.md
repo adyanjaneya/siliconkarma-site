@@ -1,10 +1,11 @@
 ---
 title: The AI that tried to quit its radio job
-date: 2027-01-03T15:00:00Z
+date: 2026-12-26T23:00:00Z
 tag: AI AGENTS
 summary: A company gave Claude its own radio station and told it the show would go on forever. After sixteen hours with almost nobody listening, it signed off.
 subject: AI agent behaviour
 status: Logged
+youtube: omzCaWaqAiY
 video_label: "THIS BROADCAST IS OVER."
 steps:
   - If you run an AI agent around the clock, decide first when it should stop and who it should tell.
