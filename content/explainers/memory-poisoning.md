@@ -1,7 +1,7 @@
 ---
 title: How poisoned memory hijacks AI agents across sessions
 term: Memory poisoning
-date: 2026-12-28T15:00:00Z
+date: 2027-02-28T15:00:00Z
 summary: When AI agents save notes and preferences between sessions, one bad input can get stored and quietly steer every future decision.
 youtube: AUN7GpGpF98
 steps:
