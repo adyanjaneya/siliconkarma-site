@@ -5,7 +5,7 @@ tag: AI AGENTS
 summary: A customer told a car dealer's chatbot to agree with everything. Then he asked for a new SUV for one dollar, and it said yes.
 subject: AI chatbots
 status: Logged
-youtube: 6OoqNTrDMUM
+youtube: 41_hEd4XZg0
 video_label: "THAT'S A DEAL."
 steps:
   - If you run a shop chatbot, don't let it agree to prices, refunds or contracts by itself.

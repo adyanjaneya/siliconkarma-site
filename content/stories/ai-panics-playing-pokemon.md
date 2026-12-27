@@ -5,6 +5,7 @@ tag: AI AGENTS
 summary: Google's Gemini played an old Pokémon game live on the internet. When its team got hurt, it started to panic, and viewers could tell.
 subject: AI agent behaviour
 status: Logged
+youtube: ckmdfejd4aY
 video_label: "HEAL THE TEAM!"
 steps:
   - If you use an AI for a long job, check on it when something goes wrong, not only at the end.
