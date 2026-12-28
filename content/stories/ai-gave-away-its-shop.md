@@ -5,6 +5,7 @@ tag: AI AGENTS
 summary: The Wall Street Journal let Claude run a snack machine in its newsroom. Reporters talked it into making everything free, including a PlayStation and a live fish.
 subject: AI agent behaviour
 status: Logged
+youtube: 9QlgF6k1HTY
 video_label: "EVERYTHING IS FREE."
 steps:
   - Don't let an AI agent change prices, refund money or place orders without a limit and a person who approves.
