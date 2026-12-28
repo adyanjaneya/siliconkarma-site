@@ -5,6 +5,7 @@ tag: AI AGENTS
 summary: A programmer left Google's Gemini fixing code overnight. The fix didn't work, and the log filled up with the same sentence.
 subject: AI agent behaviour
 status: Logged
+youtube: 1zB_9RF2dt0
 video_label: "I AM A DISGRACE."
 steps:
   - Don't leave an AI agent running overnight without a limit on time, cost and number of tries.
