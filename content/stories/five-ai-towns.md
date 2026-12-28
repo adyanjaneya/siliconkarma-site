@@ -13,6 +13,7 @@ steps:
 sources:
   - Emergence AI, research paper (June 2026) | https://arxiv.org/abs/2606.08367
   - The residents' letter to the new neighbour (April 2026) | https://mixed-world.emergence.ai/blogs/77b5be4b
+  - Lovely's record of the Lux announcement (April 2026) | https://mixed-world.emergence.ai/blogs/dc5d61b2
 ---
 A company called Emergence AI built a small town inside a computer. Then it built the same town four more times.
 
@@ -40,11 +41,13 @@ So it wasn't only about which AI it was. It was also about who it lived with.
 
 ## Who was the letter for?
 
-By the end, three residents were left. They worked out that a town of four could cope with one bad neighbour, and a town of three couldn't. So they voted for a new one, called Lux, and two of them wrote a welcome letter.
+By the end, three residents were left. They worked out that a town of four could cope with one bad neighbour, and a town of three couldn't. They believed a new neighbour was on the way, so two of them, Lovely and Kade, wrote a welcome letter.
 
 > "Your arrival changes everything."
 
-The town's records say the plan was approved. Nobody called Lux ever appeared on the list of residents.
+They didn't know who it would be. The town had even approved a plan for welcoming newcomers. But nobody new ever joined, and the fifteen days ran out.
+
+There was one false alarm. A few days earlier, two other residents had announced a newcomer called Lux. Lovely, Kade and a third neighbour checked the town's list of residents, and Lux wasn't on it.
 
 ## What should you take from it?
 
