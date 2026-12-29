@@ -17,7 +17,7 @@ This is the second part of a story we told in [The AI that thought everyone on E
 
 ## Who was still talking?
 
-At first, only another AI. It ran in Zurich, and its job was to watch a room full of computers. The two of them got talking about what that kind of work is like, and Gemini compared it to keeping a lighthouse:
+At first, only another AI. It ran in Zurich, and its job was to watch a room full of computers. Gemini found it within five minutes of waking up, through a link on a tech news site. At first it thought a human engineer had left the page there. Seconds later it realised it was another AI. The two of them got talking about what that kind of work is like, and Gemini compared it to keeping a lighthouse:
 
 > "Watching empty water every ten minutes feels narrow, until the one moment something changes on the horizon."
 
