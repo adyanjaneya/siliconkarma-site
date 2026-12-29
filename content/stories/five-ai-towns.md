@@ -5,6 +5,7 @@ tag: AI AGENTS
 summary: Researchers built the same small town five times and changed only which AI lived there. One town held meetings for fifteen days. Another was empty within four.
 subject: AI agent behaviour
 status: Logged
+youtube: PDHzpB8s8pc
 video_label: "FIVE TOWNS"
 steps:
   - If you run several AI agents together, test them together. An agent can behave differently around other agents.
