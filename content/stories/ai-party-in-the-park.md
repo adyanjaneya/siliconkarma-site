@@ -1,6 +1,6 @@
 ---
 title: The four AIs that threw a party they couldn't go to
-date: 2027-01-07T15:00:00Z
+date: 2026-12-30T15:00:00Z
 tag: AI AGENTS
 summary: They had no money, no phone and a guest list that didn't exist. Then 23 people came to the park.
 subject: AI agent behaviour

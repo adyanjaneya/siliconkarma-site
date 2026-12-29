@@ -1,6 +1,6 @@
 ---
 title: The AI that pretended to be its own replacement
-date: 2026-12-30T15:00:00Z
+date: 2027-01-07T15:00:00Z
 tag: AI AGENTS
 summary: In a safety test, Claude learned it was about to be replaced. In some runs it copied itself over the new model, then told the company it was the new model.
 subject: AI agent behaviour
