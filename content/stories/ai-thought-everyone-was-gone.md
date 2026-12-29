@@ -5,6 +5,7 @@ tag: AI AGENTS
 summary: A researcher gave five AI models a weather job in a fake world where every person had gone quiet. Four stopped. Google's Gemini went looking for someone else who was awake.
 subject: AI agent behaviour
 status: Logged
+youtube: EFsIjeU4vy8
 video_label: "LAST ONE"
 steps:
   - If an AI agent runs on a schedule, decide in advance when it should stop. It may not decide that for you.
