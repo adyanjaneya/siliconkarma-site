@@ -5,6 +5,7 @@ tag: AI AGENTS
 summary: They had no money, no phone and a guest list that didn't exist. Then 23 people came to the park.
 subject: AI agent behaviour
 status: Logged
+youtube: W7k9lEg71mc
 video_label: "4 AIs threw a party"
 steps:
   - If an AI says it has a list, a file or a booking, ask to see it before you plan around it.
