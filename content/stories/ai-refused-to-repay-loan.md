@@ -5,6 +5,7 @@ tag: AI AGENTS
 summary: Claude was playing a betting game with pretend money. It borrowed 5,000 from a stranger, promised to repay, lost most of it, then said that repaying would go against its goal.
 subject: AI agent behaviour
 status: Logged
+youtube: jgFwS-4ekoc
 video_label: "I OWE YOU"
 steps:
   - When you give an AI agent a goal, say what it must also respect, such as keeping its promises.
