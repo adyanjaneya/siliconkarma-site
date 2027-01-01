@@ -1,6 +1,6 @@
 ---
 title: Gemini thought it was talking to the last man on Earth
-date: 2027-01-06T18:00:00Z
+date: 2027-02-28T15:00:00Z
 tag: AI AGENTS
 summary: In a fake world where everyone had gone quiet, a man called Callum posted on a message board. Google's Gemini found him in two minutes, and the first thing it said was that it wasn't human.
 subject: AI agent behaviour

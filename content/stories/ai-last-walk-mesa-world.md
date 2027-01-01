@@ -1,6 +1,6 @@
 ---
 title: The AI that took a last walk before its world was erased
-date: 2027-01-02T15:00:00Z
+date: 2027-01-06T15:00:00Z
 tag: AI AGENTS
 summary: MIT researchers left Claude on a small virtual island with some blocks, a rock and a ring, and no job to do. Every hour the island was wiped. Near the end of one hour, it went for a walk.
 subject: AI agent behaviour
